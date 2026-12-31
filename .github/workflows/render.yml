@@ -18,8 +18,8 @@ jobs:
       - name: Instalar dependencias
         run: npm install
 
-     - name: Renderizar video 3D
-      run: npx remotion render Scene out/video.mp4 --gl=swangle
+      - name: Renderizar video 3D
+        run: npx remotion render Scene out/video.mp4 --gl=swangle
 
       - name: Guardar video generado
         uses: actions/upload-artifact@v4
