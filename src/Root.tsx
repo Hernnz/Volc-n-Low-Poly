@@ -25,8 +25,8 @@ export const RemotionRoot: React.FC = () => {
         component={Scene}
         fps={30}
         durationInFrames={300}
-        width={1280}
-        height={720}
+        width={1080}
+        height={1920}
         schema={myCompSchema}
         defaultProps={{
           deviceType: "phone",
