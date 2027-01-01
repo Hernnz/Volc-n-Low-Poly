@@ -66,11 +66,23 @@ jobs:
 
       - name: Unir bloques sin pérdida con FFmpeg
         run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
           mkdir -p out
+          rm -f list.txt
+          echo "Archivos descargados:"
+          find "$(pwd)/chunks" -type f | sort
           for i in 0 1 2 3 4 5; do
-            echo "file '$(pwd)/chunks/part-${i}.mp4'" >> list.txt
+            f=$(find "$(pwd)/chunks" -type f -name "part-${i}.mp4" | head -n 1)
+            if [ -z "$f" ]; then
+              echo "Falta el archivo part-${i}.mp4"
+              exit 1
+            fi
+            echo "file '$f'" >> list.txt
           done
-          ffmpeg -y -f concat -safe 0 -i list.txt -c copy out/video.mp4
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/video.mp4
 
       - name: Guardar video final completo
         uses: actions/upload-artifact@v4
